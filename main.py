@@ -56,7 +56,8 @@ features = [
     "DayOfYear"
 ]
 
-X = df[features]
+# Через срез .loc [все строки, только нужные колонки]
+X = df.loc[:, ["Temperature", "Lag1", "Lag2", "RollingMean7", "RollingStd7", "DayOfYear"]]
 
 # Масштабирование признаков
 scaler = StandardScaler()
