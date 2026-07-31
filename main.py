@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-import time
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import IsolationForest
@@ -70,8 +69,6 @@ ANOMALY_RATE = 0.02
 # 4. Реализация алгоритма Isolation Forest
 # ======================================================
 
-start = time.perf_counter()
-
 isolation_forest = IsolationForest(
     n_estimators=100,
     contamination=ANOMALY_RATE,
@@ -80,16 +77,12 @@ isolation_forest = IsolationForest(
 
 df["IsolationForest"] = isolation_forest.fit_predict(X_scaled)
 
-iso_time = time.perf_counter() - start
-
 print("\nКоличество аномалий (Isolation Forest):")
 print(df["IsolationForest"].value_counts())
 
 # ======================================================
 # 5. Реализация алгоритма One-Class SVM
 # ======================================================
-
-start = time.perf_counter()
 
 one_class_svm = OneClassSVM(
     kernel="rbf",
@@ -98,8 +91,6 @@ one_class_svm = OneClassSVM(
 )
 
 df["OneClassSVM"] = one_class_svm.fit_predict(X_scaled)
-
-svm_time = time.perf_counter() - start
 
 print("\nКоличество аномалий (One-Class SVM):")
 print(df["OneClassSVM"].value_counts())
@@ -113,13 +104,11 @@ print("СРАВНЕНИЕ МОДЕЛЕЙ")
 print("==============================")
 
 print("Isolation Forest")
-print(f"Время работы: {iso_time:.6f} сек")
 print(f"Количество аномалий: {(df['IsolationForest'] == -1).sum()}")
 
 print()
 
 print("One-Class SVM")
-print(f"Время работы: {svm_time:.6f} сек")
 print(f"Количество аномалий: {(df['OneClassSVM'] == -1).sum()}")
 
 # Таблица результатов
@@ -128,10 +117,6 @@ results = pd.DataFrame({
     "Количество аномалий": [
         (df["IsolationForest"] == -1).sum(),
         (df["OneClassSVM"] == -1).sum()
-    ],
-    "Время работы (сек)": [
-        round(iso_time, 6),
-        round(svm_time, 6)
     ]
 })
 
